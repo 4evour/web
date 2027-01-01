@@ -38,7 +38,7 @@ concurrency:
 jobs:
   code-review:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     if: |
       github.event_name == 'pull_request_target'
       || (
@@ -89,3 +89,6 @@ jobs:
           incremental: 'true'
           incremental_overlap_mode: 'inclusive_iou'
           incremental_overlap_threshold: '0.5'
+          # Fork tuning: the default 300s LLM timeout cut off both files in this review.
+          llm_timeout: '900'
+          review_task_timeout: '20'
